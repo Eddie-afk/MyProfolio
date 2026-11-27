@@ -1,63 +1,125 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import {
+  ScrollView,
   StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from "react-native";
 
 export default function HomeScreen() {
   const router = useRouter();
+  const { width, height } = useWindowDimensions();
+
+  // Breakpoints responsivos
+  const isTabletOrDesktop = width >= 768;
+  const isLandscape = width > height;
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.scrollContainer}
+      contentContainerStyle={[
+        styles.container,
+        { paddingHorizontal: isTabletOrDesktop ? 48 : 24 },
+      ]}
+    >
       <StatusBar barStyle="light-content" />
 
-      <View style={styles.iconContainer}>
-        <Ionicons name="code-slash" size={50} color="#E50914" />
-      </View>
-
-      <Text style={styles.badge}>PROFESSIONAL PORTFOLIO</Text>
-      <Text style={styles.title}>
-        Hi, I'm{"\n"}
-        <Text style={styles.redText}>Eddie Burciaga</Text>
-      </Text>
-
-      <Text style={styles.subtitle}>
-        Software Developer. Welcome to my digital space showcasing my projects
-        and technical skills.
-      </Text>
-
-      <TouchableOpacity
-        style={styles.enterButton}
-        onPress={() => router.push("/about")}
+      <View
+        style={[
+          styles.heroWrapper,
+          (isTabletOrDesktop || isLandscape) && styles.heroWrapperRow,
+        ]}
       >
-        <Text style={styles.buttonText}>Explore Portfolio</Text>
-        <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
-      </TouchableOpacity>
-    </View>
+        <View
+          style={[
+            styles.iconContainer,
+            {
+              width: isTabletOrDesktop ? 120 : 84,
+              height: isTabletOrDesktop ? 120 : 84,
+              marginBottom: isTabletOrDesktop || isLandscape ? 0 : 24,
+              marginRight: isTabletOrDesktop || isLandscape ? 32 : 0,
+            },
+          ]}
+        >
+          <Ionicons
+            name="code-slash"
+            size={isTabletOrDesktop ? 64 : 46}
+            color="#E50914"
+          />
+        </View>
+
+        <View style={styles.textBlock}>
+          <Text style={styles.badge}>PROFESSIONAL PORTFOLIO</Text>
+          <Text
+            style={[
+              styles.title,
+              {
+                fontSize: isTabletOrDesktop ? 52 : width < 360 ? 32 : 40,
+                lineHeight: isTabletOrDesktop ? 58 : width < 360 ? 38 : 46,
+              },
+            ]}
+          >
+            Hi, I'm{"\n"}
+            <Text style={styles.redText}>Your Name</Text>
+          </Text>
+
+          <Text
+            style={[styles.subtitle, { fontSize: isTabletOrDesktop ? 18 : 15 }]}
+          >
+            Software & Mobile Application Developer. Welcome to my digital space
+            showcasing my projects and technical skills.
+          </Text>
+
+          <TouchableOpacity
+            style={[
+              styles.enterButton,
+              { alignSelf: isTabletOrDesktop ? "flex-start" : "stretch" },
+            ]}
+            onPress={() => router.push("/about")}
+          >
+            <Text style={styles.buttonText}>Explore Portfolio</Text>
+            <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
+          </TouchableOpacity>
+        </View>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  scrollContainer: {
     flex: 1,
     backgroundColor: "#0A0A0A",
+  },
+  container: {
+    flexGrow: 1,
     justifyContent: "center",
-    paddingHorizontal: 28,
+    alignItems: "center",
+    paddingVertical: 40,
+  },
+  heroWrapper: {
+    width: "100%",
+    maxWidth: 900,
+    flexDirection: "column",
+  },
+  heroWrapperRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  textBlock: {
+    flex: 1,
   },
   iconContainer: {
-    width: 90,
-    height: 90,
     borderRadius: 24,
     backgroundColor: "#141414",
     borderWidth: 1,
     borderColor: "#E50914",
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: 24,
   },
   badge: {
     color: "#E50914",
@@ -68,9 +130,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: "#FFFFFF",
-    fontSize: 40,
     fontWeight: "bold",
-    lineHeight: 46,
     marginBottom: 16,
   },
   redText: {
@@ -78,9 +138,8 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     color: "#A3A3A3",
-    fontSize: 16,
     lineHeight: 24,
-    marginBottom: 40,
+    marginBottom: 32,
   },
   enterButton: {
     backgroundColor: "#E50914",
@@ -88,6 +147,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 16,
+    paddingHorizontal: 28,
     borderRadius: 12,
     gap: 10,
   },
