@@ -64,7 +64,7 @@ export default function HomeScreen() {
             ]}
           >
             Hi, I'm{"\n"}
-            <Text style={styles.redText}>Your Name</Text>
+            <Text style={styles.redText}>Eddie Burciaga</Text>
           </Text>
 
           <Text

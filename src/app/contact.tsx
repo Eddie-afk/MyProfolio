@@ -83,7 +83,7 @@ export default function ContactScreen() {
             <View style={styles.formBox}>
               <TextInput
                 style={styles.input}
-                placeholder="Your name"
+                placeholder="Eddie Burciaga"
                 placeholderTextColor="#737373"
                 value={name}
                 onChangeText={setName}
